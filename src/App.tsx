@@ -20,8 +20,13 @@ const AppContent: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    const isDesktopPointer =
+      window.matchMedia('(pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktopPointer) return;
+
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -44,7 +49,7 @@ const AppContent: React.FC = () => {
   const navigateTo = useCallback((target: string) => {
     if (target === '#top' || target === '#') {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.1 });
+        lenisRef.current.scrollTo(0, { duration: 1.0 });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -55,9 +60,10 @@ const AppContent: React.FC = () => {
     if (el) {
       const navOffset = window.innerWidth < 1024 ? -72 : -80;
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(el as HTMLElement, { offset: navOffset, duration: 1.05 });
+        lenisRef.current.scrollTo(el as HTMLElement, { offset: navOffset, duration: 1.0 });
       } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const y = el.getBoundingClientRect().top + window.scrollY + navOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }
   }, []);

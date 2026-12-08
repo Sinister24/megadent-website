@@ -13,10 +13,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex items-center bg-[#031718] pt-24 pb-14 sm:pt-32 sm:pb-20 overflow-hidden"
+      className="relative lg:min-h-[100svh] flex items-center bg-gradient-to-b from-[#031E1F] via-[#063839] to-[#084443] lg:bg-[#031718] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-32 lg:pb-20 overflow-hidden"
     >
-      {/* Background Clinic Reception Image */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Desktop Full-Bleed Background Clinic Reception Image */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none">
         <img
           src="/assets/images/clinic/hero-reception.jpg?v=5"
           alt="Klinika Dentare Megadent — Reception"
@@ -25,28 +25,40 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         {/* Subtle overall contrast scrim for right side */}
         <div className="absolute inset-0 bg-[#041C1D]/10" />
 
-        {/* Mobile Full-Width Greenish-Turquoise Tint */}
-        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#031E1F]/78 via-[#063839]/74 to-[#0B4F4C]/72" />
-
         {/* Desktop Vector-Sharp Diagonal Greenish-Turquoise Tinted Area */}
         <div
           style={{ clipPath: 'polygon(0 0, 64% 0, 55% 100%, 0 100%)' }}
-          className="hidden lg:block absolute inset-0 bg-gradient-to-br from-[#031E1F]/76 via-[#063B3B]/68 to-[#0E5E59]/58"
+          className="absolute inset-0 bg-gradient-to-br from-[#031E1F]/76 via-[#063B3B]/68 to-[#0E5E59]/58"
         />
         <div
           style={{ clipPath: 'polygon(63.88% 0, 64.05% 0, 55.05% 100%, 54.88% 100%)' }}
-          className="hidden lg:block absolute inset-0 bg-[#14D8C4]/55"
+          className="absolute inset-0 bg-[#14D8C4]/55"
         />
 
         {/* Soft Ambient Turquoise Glow inside tinted side */}
         <motion.div
           animate={{ x: [0, 20, 0], y: [0, -18, 0], scale: [1, 1.06, 1] }}
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-32 -left-24 w-[280px] h-[280px] sm:w-[480px] sm:h-[480px] rounded-full bg-[#14D8C4] opacity-20 blur-[110px] sm:blur-[130px]"
+          className="absolute -bottom-32 -left-24 w-[480px] h-[480px] rounded-full bg-[#14D8C4] opacity-20 blur-[130px]"
         />
       </div>
 
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Mobile Compact & Clearly Visible Clinic Reception Crop */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="lg:hidden relative mb-6 rounded-2xl overflow-hidden border border-[#14D8C4]/35 shadow-[0_16px_40px_rgba(0,0,0,0.4)] max-w-[520px] mx-auto aspect-[16/10]"
+        >
+          <img
+            src="/assets/images/clinic/hero-reception-mobile.jpg"
+            alt="Klinika Dentare Megadent — Reception"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#031718]/35 via-transparent to-transparent pointer-events-none" />
+        </motion.div>
+
         <div className="max-w-[600px] text-center lg:text-left mx-auto lg:mx-0">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

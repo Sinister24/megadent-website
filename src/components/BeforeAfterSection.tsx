@@ -119,15 +119,15 @@ export const BeforeAfterSection: React.FC = () => {
       id="beforeafter"
       className="py-16 sm:py-20 lg:py-24 bg-[#06292A] text-white relative overflow-hidden"
     >
-      <div className="absolute bottom-0 left-1/4 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full bg-[#14D8C4] opacity-10 blur-[140px] sm:blur-[170px] pointer-events-none" />
+      <div className="hidden sm:block absolute bottom-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#14D8C4] opacity-10 blur-[170px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#14D8C4]/15 border border-[#14D8C4]/30 text-[#14D8C4] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">

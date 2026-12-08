@@ -8,9 +8,8 @@ import { VideoReel } from '../types';
 
 const ReelCard: React.FC<{
   reel: VideoReel;
-  index: number;
   onExpand: (reel: VideoReel) => void;
-}> = ({ reel, index, onExpand }) => {
+}> = ({ reel, onExpand }) => {
   const { lang, t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -29,7 +28,7 @@ const ReelCard: React.FC<{
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.45 }
     );
 
     observer.observe(vid);
@@ -47,13 +46,13 @@ const ReelCard: React.FC<{
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
+      viewport={{ once: true, amount: 0.01 }}
+      transition={{ duration: 0.3 }}
       whileHover={{ y: -6 }}
       onClick={() => onExpand(reel)}
-      className="group relative w-[78vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-3xl overflow-hidden bg-[#041C1D] border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_12px_40px_rgba(6,41,42,0.12)] hover:shadow-[0_22px_55px_rgba(13,148,136,0.25)] aspect-[9/15] cursor-pointer transition-all duration-300"
+      className="group relative w-[78vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-3xl overflow-hidden bg-[#041C1D] border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_12px_40px_rgba(6,41,42,0.12)] hover:shadow-[0_22px_55px_rgba(13,148,136,0.25)] aspect-[9/15] cursor-pointer transition-[border-color,box-shadow] duration-200"
     >
       <video
         ref={videoRef}
@@ -122,10 +121,10 @@ export const VideoShowcase: React.FC = () => {
     <section id="videos" className="py-16 sm:py-20 lg:py-24 bg-white relative">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#0D9488]/10 border border-[#0D9488]/20 text-[#0F766E] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">
@@ -142,11 +141,10 @@ export const VideoShowcase: React.FC = () => {
 
         {/* 6 Video Reels (Horizontal Snap Carousel on Mobile, Grid on Tablet/Desktop) */}
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 mt-10 sm:mt-14 slim-scroll">
-          {videoReels.map((reel, idx) => (
+          {videoReels.map((reel) => (
             <ReelCard
               key={reel.id}
               reel={reel}
-              index={idx}
               onExpand={(r) => setModalReel(r)}
             />
           ))}

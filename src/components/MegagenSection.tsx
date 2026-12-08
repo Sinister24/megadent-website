@@ -19,16 +19,16 @@ export const MegagenSection: React.FC = () => {
       className="py-16 sm:py-20 lg:py-24 bg-[#06292A] text-white relative overflow-hidden"
     >
       {/* Ambient Aqua Glow */}
-      <div className="absolute -top-32 -right-32 w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] rounded-full bg-[#14D8C4] opacity-10 blur-[140px] sm:blur-[180px] pointer-events-none" />
+      <div className="hidden sm:block absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-[#14D8C4] opacity-10 blur-[180px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Features Column */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.01 }}
+            transition={{ duration: 0.35 }}
           >
             <div className="inline-flex items-center gap-2 bg-[#14D8C4]/15 border border-[#14D8C4]/30 text-[#14D8C4] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">
               <Cpu className="w-3.5 h-3.5" />
@@ -43,14 +43,14 @@ export const MegagenSection: React.FC = () => {
             </p>
 
             <div className="grid gap-3.5 sm:gap-4">
-              {features.map((f, idx) => (
+              {features.map((f) => (
                 <motion.div
                   key={f.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="flex gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white/[0.06] border border-white/12 hover:bg-[#14D8C4]/10 hover:border-[#14D8C4]/35 hover:translate-x-1.5 transition-all duration-300"
+                  viewport={{ once: true, amount: 0.01 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white/[0.06] border border-white/12 hover:bg-[#14D8C4]/10 hover:border-[#14D8C4]/35 transition-[border-color,background-color] duration-200"
                 >
                   <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#14D8C4]/15 text-[#14D8C4] flex items-center justify-center shrink-0">
                     {f.icon}
@@ -68,10 +68,10 @@ export const MegagenSection: React.FC = () => {
 
           {/* Visual Column — Real Surgical Photo + Futuristic Turquoise HUD */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.01 }}
+            transition={{ duration: 0.35 }}
             className="order-first lg:order-last"
           >
             <div className="relative rounded-3xl overflow-hidden border border-[#14D8C4]/30 shadow-[0_25px_70px_rgba(0,0,0,0.45)] aspect-[4/4.5] sm:aspect-[4/5] max-w-[440px] lg:max-w-[480px] mx-auto group">

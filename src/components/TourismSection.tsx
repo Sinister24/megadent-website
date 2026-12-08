@@ -27,10 +27,10 @@ export const TourismSection: React.FC = () => {
     <section id="tourism" className="py-16 sm:py-20 lg:py-24 bg-[#F0F9F8]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#0D9488]/10 border border-[#0D9488]/20 text-[#0F766E] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">
@@ -47,10 +47,10 @@ export const TourismSection: React.FC = () => {
 
         {/* Featured Lifestyle Banner with Real Photos */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="mt-10 sm:mt-12 rounded-3xl overflow-hidden bg-gradient-to-r from-[#041C1D] via-[#073335] to-[#0C4D4F] border border-[#14D8C4]/25 shadow-xl grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-center"
         >
           <div className="p-6 sm:p-10 lg:p-12 text-white">
@@ -88,12 +88,12 @@ export const TourismSection: React.FC = () => {
           {t.tourism.cards.map((card, idx) => (
             <motion.div
               key={card.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
+              viewport={{ once: true, amount: 0.01 }}
+              transition={{ duration: 0.3 }}
               whileHover={{ y: -6 }}
-              className="group bg-white rounded-2xl p-6 sm:p-8 text-center border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_4px_24px_rgba(6,41,42,0.04)] hover:shadow-[0_18px_50px_rgba(13,148,136,0.14)] transition-all duration-300"
+              className="group bg-white rounded-2xl p-6 sm:p-8 text-center border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_4px_24px_rgba(6,41,42,0.04)] hover:shadow-[0_18px_50px_rgba(13,148,136,0.14)] transition-[border-color,box-shadow] duration-200"
             >
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#06292A] to-[#0C4244] group-hover:from-[#14D8C4] group-hover:to-[#0D9488] text-[#14D8C4] group-hover:text-[#041C1D] flex items-center justify-center mx-auto mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-md">
                 {icons[idx]}

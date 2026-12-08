@@ -53,10 +53,10 @@ export const Services: React.FC<ServicesProps> = ({ onBookService }) => {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#0D9488]/10 border border-[#0D9488]/20 text-[#0F766E] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">
@@ -73,17 +73,17 @@ export const Services: React.FC<ServicesProps> = ({ onBookService }) => {
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-10 sm:mt-14">
-          {items.map((service, idx) => (
+          {items.map((service) => (
             <motion.button
               key={service.id}
               type="button"
               onClick={() => setActiveService(service)}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
+              viewport={{ once: true, amount: 0.01 }}
+              transition={{ duration: 0.3 }}
               whileHover={{ y: -6 }}
-              className="group relative text-left bg-white rounded-2xl p-5 sm:p-7 border border-[#D5ECEA] hover:border-[#14D8C4]/50 shadow-[0_4px_24px_rgba(6,41,42,0.04)] hover:shadow-[0_18px_50px_rgba(13,148,136,0.14)] active:scale-[0.99] transition-all duration-300 overflow-hidden cursor-pointer"
+              className="group relative text-left bg-white rounded-2xl p-5 sm:p-7 border border-[#D5ECEA] hover:border-[#14D8C4]/50 shadow-[0_4px_24px_rgba(6,41,42,0.04)] hover:shadow-[0_18px_50px_rgba(13,148,136,0.14)] active:scale-[0.99] transition-[border-color,box-shadow] duration-200 overflow-hidden cursor-pointer"
             >
               {/* Top Turquoise Accent Bar */}
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#14D8C4] to-[#0D9488] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />

@@ -20,10 +20,10 @@ export const ReviewsSection: React.FC = () => {
     <section id="reviews" className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#0D9488]/10 border border-[#0D9488]/20 text-[#0F766E] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">

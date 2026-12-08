@@ -16,10 +16,10 @@ export const ClinicGallery: React.FC = () => {
     <section id="gallery" className="py-16 sm:py-20 lg:py-24 bg-[#F0F9F8] relative">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.35 }}
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 bg-[#0D9488]/10 border border-[#0D9488]/20 text-[#0F766E] px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] mb-4 sm:mb-5">
@@ -36,17 +36,17 @@ export const ClinicGallery: React.FC = () => {
 
         {/* Editorial Gallery (Horizontal Snap Carousel on Mobile, Grid on Tablet/Desktop) */}
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 mt-10 sm:mt-14 slim-scroll">
-          {clinicPhotos.map((photo, idx) => (
+          {clinicPhotos.map((photo) => (
             <motion.button
               key={photo.id}
               type="button"
               onClick={() => setSelectedPhoto(photo)}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
+              viewport={{ once: true, amount: 0.01 }}
+              transition={{ duration: 0.3 }}
               whileHover={{ y: -6 }}
-              className="group relative flex flex-col w-[80vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none text-left rounded-3xl overflow-hidden bg-white border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_8px_30px_rgba(6,41,42,0.06)] hover:shadow-[0_20px_50px_rgba(13,148,136,0.2)] cursor-pointer transition-all duration-300"
+              className="group relative flex flex-col w-[80vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none text-left rounded-3xl overflow-hidden bg-white border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_8px_30px_rgba(6,41,42,0.06)] hover:shadow-[0_20px_50px_rgba(13,148,136,0.2)] cursor-pointer transition-[border-color,box-shadow] duration-200"
             >
               <div className="relative overflow-hidden aspect-[4/4.2] w-full bg-[#06292A]">
                 <img
