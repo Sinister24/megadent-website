@@ -123,8 +123,10 @@ export interface Translations {
     message: string;
     messagePlaceholder: string;
     submit: string;
+    sending: string;
     sent: string;
     toastMsg: string;
+    errorMsg: string;
   };
   footer: {
     desc: string;
@@ -284,8 +286,10 @@ export const translations: Record<Language, Translations> = {
       message: 'Mesazhi',
       messagePlaceholder: 'Përshkruani nevojën tuaj dentare...',
       submit: 'Dërgo Mesazhin',
-      sent: 'Kërkesa u përgatit!',
-      toastMsg: 'Faleminderit! Aplikacioni i email-it u hap me detajet tuaja.',
+      sending: 'Duke dërguar...',
+      sent: 'Mesazhi u dërgua!',
+      toastMsg: 'Faleminderit! Mesazhi juaj u dërgua me sukses tek klinika jonë. Do t\'ju kontaktojmë së shpejti.',
+      errorMsg: 'Nuk u dërgua dot tani. Ju lutemi provoni përsëri ose na shkruani në WhatsApp / Email.',
     },
     footer: {
       desc: 'Klinika Dentare Megadent — destinacioni juaj i besuar për kujdes dentar premium në Tiranë, Shqipëri. BE CONFIDENT.',
@@ -443,8 +447,10 @@ export const translations: Record<Language, Translations> = {
       message: 'Message',
       messagePlaceholder: 'Describe your dental goals...',
       submit: 'Send Message',
-      sent: 'Request ready!',
-      toastMsg: 'Thank you! Your email client opened with your consultation request.',
+      sending: 'Sending...',
+      sent: 'Message sent!',
+      toastMsg: 'Thank you! Your message has been sent directly to our clinic. We will reply shortly.',
+      errorMsg: 'Could not send right now. Please try again or reach us via WhatsApp / Email.',
     },
     footer: {
       desc: 'Megadent Dental Clinic — your trusted destination for premium dental care in Tirana, Albania. BE CONFIDENT.',
@@ -602,8 +608,10 @@ export const translations: Record<Language, Translations> = {
       message: 'Nachricht',
       messagePlaceholder: 'Beschreiben Sie Ihr Anliegen...',
       submit: 'Nachricht Senden',
-      sent: 'Anfrage bereit!',
-      toastMsg: 'Vielen Dank! Ihr E-Mail-Programm wurde mit Ihrer Anfrage geöffnet.',
+      sending: 'Wird gesendet...',
+      sent: 'Nachricht gesendet!',
+      toastMsg: 'Vielen Dank! Ihre Nachricht wurde direkt an unsere Klinik gesendet. Wir melden uns in Kürze.',
+      errorMsg: 'Senden derzeit nicht möglich. Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp / E-Mail.',
     },
     footer: {
       desc: 'Megadent Zahnklinik — Ihr Vertrauenspartner für erstklassige Zahnversorgung in Tirana, Albanien. BE CONFIDENT.',
@@ -761,8 +769,10 @@ export const translations: Record<Language, Translations> = {
       message: 'Messaggio',
       messagePlaceholder: 'Descrivi le tue esigenze dentali...',
       submit: 'Invia Messaggio',
-      sent: 'Richiesta pronta!',
-      toastMsg: 'Grazie! Il tuo client email si è aperto con i dettagli della richiesta.',
+      sending: 'Invio in corso...',
+      sent: 'Messaggio inviato!',
+      toastMsg: 'Grazie! Il tuo messaggio è stato inviato direttamente alla nostra clinica. Ti risponderemo al più presto.',
+      errorMsg: 'Invio non riuscito al momento. Riprova o contattaci su WhatsApp / Email.',
     },
     footer: {
       desc: 'Clinica Dentale Megadent — la vostra destinazione affidabile per cure dentali premium a Tirana, Albania. BE CONFIDENT.',
@@ -920,8 +930,10 @@ export const translations: Record<Language, Translations> = {
       message: 'Mensaje',
       messagePlaceholder: 'Describa su necesidad dental...',
       submit: 'Enviar Mensaje',
-      sent: '¡Solicitud lista!',
-      toastMsg: '¡Gracias! Se abrió su aplicación de correo con los detalles de su consulta.',
+      sending: 'Enviando...',
+      sent: '¡Mensaje enviado!',
+      toastMsg: '¡Gracias! Su mensaje ha sido enviado directamente a nuestra clínica. Le responderemos pronto.',
+      errorMsg: 'No se pudo enviar en este momento. Inténtelo de nuevo o escríbanos por WhatsApp / Email.',
     },
     footer: {
       desc: 'Clínica Dental Megadent — su destino de confianza para atención dental premium en Tirana, Albania. BE CONFIDENT.',

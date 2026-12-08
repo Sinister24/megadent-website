@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
+  AlertCircle,
   CheckCircle2,
   Instagram,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -13,35 +15,66 @@ import { useLanguage } from '../context/LanguageContext';
 
 export const ContactSection: React.FC = () => {
   const { t } = useLanguage();
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
+
     const form = e.currentTarget;
     const data = new FormData(form);
+    const fname = String(data.get('fname') || '').trim();
+    const lname = String(data.get('lname') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const serviceVal = String(data.get('service') || '');
+    const serviceLabel =
+      t.contact.serviceOptions.find((opt) => opt.value === serviceVal)?.label || serviceVal;
+    const message = String(data.get('message') || '').trim();
+    const honey = String(data.get('_honey') || '');
 
-    // Celebratory turquoise + gold confetti burst
-    confetti({
-      particleCount: 75,
-      spread: 70,
-      origin: { y: 0.7 },
-      colors: ['#14D8C4', '#0D9488', '#C9A84C', '#FFFFFF'],
-    });
+    setStatus('sending');
 
-    setSubmitted(true);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/megadent1klinika@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          Emri: `${fname} ${lname}`.trim(),
+          Email: email,
+          Telefon: phone || '-',
+          Sherbimi: serviceLabel || '-',
+          Mesazhi: message || '-',
+          _replyto: email,
+          _subject: `Megadent Website — ${fname} ${lname}`.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
+        }),
+      });
 
-    const subject = encodeURIComponent('Megadent Website - Kërkesë e Re');
-    const body = encodeURIComponent(
-      `Emri: ${data.get('fname')} ${data.get('lname')}\n` +
-        `Email: ${data.get('email')}\n` +
-        `Telefon: ${data.get('phone')}\n` +
-        `Shërbimi: ${data.get('service')}\n` +
-        `Mesazhi: ${data.get('message')}`
-    );
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.success === false)) {
+        throw new Error('Submission failed');
+      }
 
-    window.location.href = `mailto:megadent1klinika@gmail.com?subject=${subject}&body=${body}`;
+      // Celebratory turquoise + gold confetti burst
+      confetti({
+        particleCount: 75,
+        spread: 70,
+        origin: { y: 0.7 },
+        colors: ['#14D8C4', '#0D9488', '#C9A84C', '#FFFFFF'],
+      });
 
-    setTimeout(() => setSubmitted(false), 4500);
+      form.reset();
+      setStatus('sent');
+      setTimeout(() => setStatus('idle'), 6000);
+    } catch {
+      setStatus('error');
+    }
   };
 
   const contactItems = [
@@ -279,6 +312,15 @@ export const ContactSection: React.FC = () => {
                 </select>
               </div>
 
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div className="mb-6">
                 <label
                   htmlFor="message"
@@ -290,6 +332,7 @@ export const ContactSection: React.FC = () => {
                   id="message"
                   name="message"
                   rows={4}
+                  required
                   placeholder={t.contact.messagePlaceholder}
                   className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-[#14D8C4] focus:ring-2 focus:ring-[#14D8C4]/20 text-white placeholder-white/35 text-base sm:text-sm outline-none transition-all resize-y"
                 />
@@ -297,13 +340,19 @@ export const ContactSection: React.FC = () => {
 
               <button
                 type="submit"
-                className={`w-full py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
-                  submitted
+                disabled={status === 'sending'}
+                className={`w-full py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed ${
+                  status === 'sent'
                     ? 'bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.45)]'
                     : 'bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] shadow-[0_6px_28px_rgba(20,216,196,0.4)] hover:shadow-[0_10px_36px_rgba(20,216,196,0.55)] hover:-translate-y-0.5'
                 }`}
               >
-                {submitted ? (
+                {status === 'sending' ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>{t.contact.sending}</span>
+                  </>
+                ) : status === 'sent' ? (
                   <>
                     <CheckCircle2 className="w-5 h-5" />
                     <span>{t.contact.sent}</span>
@@ -316,9 +365,16 @@ export const ContactSection: React.FC = () => {
                 )}
               </button>
 
-              {submitted && (
+              {status === 'sent' && (
                 <p className="mt-4 text-center text-xs sm:text-sm text-[#6EE7B7] font-medium">
                   {t.contact.toastMsg}
+                </p>
+              )}
+
+              {status === 'error' && (
+                <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs sm:text-sm text-amber-300 font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{t.contact.errorMsg}</span>
                 </p>
               )}
             </form>

@@ -139,8 +139,8 @@ export const beforeAfterCases: BeforeAfterCase[] = [
   },
   {
     id: 'zirconia-crowns-implants',
-    beforeImg: '/assets/images/before-after/case5-zirconia-impl-before.jpg?v=2',
-    afterImg: '/assets/images/before-after/case5-zirconia-impl-after.jpg?v=2',
+    beforeImg: '/assets/images/before-after/case5-zirconia-impl-before.jpg?v=3',
+    afterImg: '/assets/images/before-after/case5-zirconia-impl-after.jpg?v=3',
     aspectRatio: '16/9',
     title: {
       sq: 'Kurora Zirkoni mbi Implante',
