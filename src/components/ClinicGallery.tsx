@@ -41,10 +41,6 @@ export const ClinicGallery: React.FC = () => {
               key={photo.id}
               type="button"
               onClick={() => setSelectedPhoto(photo)}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.01 }}
-              transition={{ duration: 0.3 }}
               whileHover={{ y: -6 }}
               className="group relative flex flex-col w-[80vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none text-left rounded-3xl overflow-hidden bg-white border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_8px_30px_rgba(6,41,42,0.06)] hover:shadow-[0_20px_50px_rgba(13,148,136,0.2)] cursor-pointer transition-[border-color,box-shadow] duration-200"
             >

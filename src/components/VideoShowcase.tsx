@@ -46,10 +46,6 @@ const ReelCard: React.FC<{
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.01 }}
-      transition={{ duration: 0.3 }}
       whileHover={{ y: -6 }}
       onClick={() => onExpand(reel)}
       className="group relative w-[78vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-3xl overflow-hidden bg-[#041C1D] border border-[#D5ECEA] hover:border-[#14D8C4] shadow-[0_12px_40px_rgba(6,41,42,0.12)] hover:shadow-[0_22px_55px_rgba(13,148,136,0.25)] aspect-[9/15] cursor-pointer transition-[border-color,box-shadow] duration-200"

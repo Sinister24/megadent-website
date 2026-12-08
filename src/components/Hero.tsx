@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="lg:hidden relative mb-6 rounded-2xl overflow-hidden border border-[#14D8C4]/35 shadow-[0_16px_40px_rgba(0,0,0,0.4)] max-w-[520px] mx-auto aspect-[16/10]"
+          className="lg:hidden relative mb-5 rounded-2xl overflow-hidden border border-[#14D8C4]/35 shadow-[0_16px_40px_rgba(0,0,0,0.4)] max-w-[520px] mx-auto aspect-[16/9]"
         >
           <img
             src="/assets/images/clinic/hero-reception-mobile.jpg"
@@ -64,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2.5 bg-[#14D8C4]/15 border border-[#14D8C4]/35 text-[#14D8C4] px-4 py-1.5 sm:py-2 rounded-full font-display text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-5 sm:mb-6"
+            className="inline-flex items-center gap-2.5 bg-[#14D8C4]/15 border border-[#14D8C4]/35 text-[#14D8C4] px-4 py-1.5 sm:py-2 rounded-full font-display text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-4 sm:mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-[#14D8C4] shadow-[0_0_12px_#14D8C4]" />
             <span>{t.hero.tagline}</span>
@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-[2rem] sm:text-5xl lg:text-[4.15rem] font-extrabold text-white tracking-tight leading-[1.08] mb-4 sm:mb-6"
+            className="font-display text-[2rem] sm:text-5xl lg:text-[4.15rem] font-extrabold text-white tracking-tight leading-[1.08] mb-3.5 sm:mb-6"
           >
             {t.hero.titleStart}
             <span className="bg-gradient-to-r from-white via-[#14D8C4] to-[#6EE7B7] bg-clip-text text-transparent">
@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-sm sm:text-lg text-white/85 max-w-[540px] mx-auto lg:mx-0 leading-relaxed mb-7 sm:mb-9"
+            className="text-sm sm:text-lg text-white/85 max-w-[540px] mx-auto lg:mx-0 leading-relaxed mb-6 sm:mb-9"
           >
             {t.hero.desc}
           </motion.p>
@@ -127,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.42 }}
-            className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start sm:gap-10 mt-9 sm:mt-12 pt-6 sm:pt-8 border-t border-white/15"
+            className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start sm:gap-10 mt-6 pt-5 sm:mt-12 sm:pt-8 border-t border-white/15"
           >
             <div>
               <div className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-none">
