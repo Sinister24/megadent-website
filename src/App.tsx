@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { LanguageProvider } from './context/LanguageContext';
+import { CookieConsentProvider } from './context/CookieConsentContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -15,6 +16,7 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingButtons } from './components/FloatingButtons';
+import { CookieBanner } from './components/CookieBanner';
 
 const AppContent: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
@@ -86,13 +88,16 @@ const AppContent: React.FC = () => {
       </main>
       <Footer onNavigate={navigateTo} />
       <FloatingButtons />
+      <CookieBanner />
     </div>
   );
 };
 
 export const App: React.FC = () => (
   <LanguageProvider>
-    <AppContent />
+    <CookieConsentProvider>
+      <AppContent />
+    </CookieConsentProvider>
   </LanguageProvider>
 );
 

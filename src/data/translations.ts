@@ -145,6 +145,17 @@ export interface Translations {
     rights: string;
     made: string;
   };
+  cookies: {
+    title: string;
+    desc: string;
+    acceptAll: string;
+    essentialOnly: string;
+    settings: string;
+    mapTitle: string;
+    mapDesc: string;
+    loadMap: string;
+    openMaps: string;
+  };
 }
 
 export const translations: Record<Language, Translations> = {
@@ -308,6 +319,17 @@ export const translations: Record<Language, Translations> = {
       rights: 'Të gjitha të drejtat e rezervuara.',
       made: 'Dizajnuar me kujdes në Tiranë',
     },
+    cookies: {
+      title: 'Preferencat e Cookies',
+      desc: 'Përdorim cookies funksionale për gjuhën e zgjedhur dhe shërbime të palëve të treta (Google Maps) për hartën e klinikës.',
+      acceptAll: 'Prano të Gjitha',
+      essentialOnly: 'Vetëm Esenciale',
+      settings: 'Cookies',
+      mapTitle: 'Harta Google Maps',
+      mapDesc: 'Shfaqja e hartës interaktive ngarkon përmbajtje nga Google Maps.',
+      loadMap: 'Ngarko Hartën',
+      openMaps: 'Hap në Google Maps',
+    },
   },
   en: {
     nav: {
@@ -468,6 +490,17 @@ export const translations: Record<Language, Translations> = {
       contactTitle: 'Contact',
       rights: 'All rights reserved.',
       made: 'Designed with care in Tirana',
+    },
+    cookies: {
+      title: 'Cookie Preferences',
+      desc: 'We use functional cookies to remember your language and third-party embeds (Google Maps) for clinic directions.',
+      acceptAll: 'Accept All',
+      essentialOnly: 'Essential Only',
+      settings: 'Cookies',
+      mapTitle: 'Google Maps Embed',
+      mapDesc: 'Displaying the interactive map loads content from Google Maps.',
+      loadMap: 'Load Map',
+      openMaps: 'Open in Google Maps',
     },
   },
   de: {
@@ -630,6 +663,17 @@ export const translations: Record<Language, Translations> = {
       rights: 'Alle Rechte vorbehalten.',
       made: 'Gestaltet mit Sorgfalt in Tirana',
     },
+    cookies: {
+      title: 'Cookie-Einstellungen',
+      desc: 'Wir verwenden funktionale Cookies für Ihre Sprachauswahl sowie Google Maps für den Standort unserer Klinik.',
+      acceptAll: 'Alle Akzeptieren',
+      essentialOnly: 'Nur Notwendige',
+      settings: 'Cookies',
+      mapTitle: 'Google Maps Karte',
+      mapDesc: 'Beim Laden der interaktiven Karte werden Inhalte von Google Maps geladen.',
+      loadMap: 'Karte Laden',
+      openMaps: 'In Google Maps öffnen',
+    },
   },
   it: {
     nav: {
@@ -791,6 +835,17 @@ export const translations: Record<Language, Translations> = {
       rights: 'Tutti i diritti riservati.',
       made: 'Progettato con cura a Tirana',
     },
+    cookies: {
+      title: 'Preferenze Cookie',
+      desc: 'Utilizziamo cookie funzionali per ricordare la tua lingua e Google Maps per mostrare la posizione della clinica.',
+      acceptAll: 'Accetta Tutti',
+      essentialOnly: 'Solo Essenziali',
+      settings: 'Cookies',
+      mapTitle: 'Mappa Google Maps',
+      mapDesc: 'La visualizzazione della mappa interattiva carica contenuti da Google Maps.',
+      loadMap: 'Carica Mappa',
+      openMaps: 'Apri in Google Maps',
+    },
   },
   es: {
     nav: {
@@ -951,6 +1006,17 @@ export const translations: Record<Language, Translations> = {
       contactTitle: 'Contacto',
       rights: 'Todos los derechos reservados.',
       made: 'Diseñado con cariño en Tirana',
+    },
+    cookies: {
+      title: 'Preferencias de Cookies',
+      desc: 'Usamos cookies funcionales para recordar tu idioma y Google Maps para mostrar la ubicación de la clínica.',
+      acceptAll: 'Aceptar Todas',
+      essentialOnly: 'Solo Esenciales',
+      settings: 'Cookies',
+      mapTitle: 'Mapa de Google Maps',
+      mapDesc: 'Mostrar el mapa interactivo carga contenido de Google Maps.',
+      loadMap: 'Cargar Mapa',
+      openMaps: 'Abrir en Google Maps',
     },
   },
 };

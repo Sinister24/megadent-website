@@ -1,6 +1,7 @@
 import React from 'react';
-import { Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Cookie, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCookieConsent } from '../context/CookieConsentContext';
 
 interface FooterProps {
   onNavigate: (target: string) => void;
@@ -8,6 +9,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
+  const { openSettings } = useCookieConsent();
 
   const handleLink = (e: React.MouseEvent, target: string) => {
     e.preventDefault();
@@ -179,7 +181,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <span>
             © 2026 Megadent. {t.footer.rights}
           </span>
-          <span>{t.footer.made}</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={openSettings}
+              className="inline-flex items-center gap-1.5 text-[#8BB4B2] hover:text-[#14D8C4] transition-colors cursor-pointer"
+            >
+              <Cookie className="w-3.5 h-3.5" />
+              <span>{t.cookies.settings}</span>
+            </button>
+            <span>{t.footer.made}</span>
+          </div>
         </div>
       </div>
     </footer>

@@ -12,10 +12,13 @@ import {
   Send,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCookieConsent } from '../context/CookieConsentContext';
 
 export const ContactSection: React.FC = () => {
   const { t } = useLanguage();
+  const { consent, acceptAll } = useCookieConsent();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [mapLoadedManually, setMapLoadedManually] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -187,15 +190,49 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Map */}
-            <div className="rounded-2xl overflow-hidden border-2 border-[#14D8C4]/25 shadow-xl">
-              <iframe
-                src="https://maps.google.com/maps?q=41.3273064,19.8344093&z=16&output=embed"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Klinika Dentare Megadent Tirana"
-                className="w-full h-[240px] sm:h-[280px] border-0 block"
-              />
+            <div className="rounded-2xl overflow-hidden border-2 border-[#14D8C4]/25 shadow-xl bg-[#041C1D]">
+              {consent === 'all' || mapLoadedManually ? (
+                <iframe
+                  src="https://maps.google.com/maps?q=41.3273064,19.8344093&z=16&output=embed"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Klinika Dentare Megadent Tirana"
+                  className="w-full h-[240px] sm:h-[280px] border-0 block"
+                />
+              ) : (
+                <div className="w-full h-[240px] sm:h-[280px] flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-[#041C1D] to-[#073234]">
+                  <div className="w-11 h-11 rounded-xl bg-[#14D8C4]/15 border border-[#14D8C4]/30 text-[#14D8C4] flex items-center justify-center mb-3">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-display text-base font-bold text-white mb-1">
+                    {t.cookies.mapTitle}
+                  </h4>
+                  <p className="text-xs text-[#99C2C0] max-w-xs leading-relaxed mb-4">
+                    {t.cookies.mapDesc}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMapLoadedManually(true);
+                        acceptAll();
+                      }}
+                      className="px-4 py-2 rounded-full bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] font-bold text-xs shadow-md hover:brightness-105 transition-all cursor-pointer"
+                    >
+                      {t.cookies.loadMap}
+                    </button>
+                    <a
+                      href="https://maps.app.goo.gl/csbtba6xHdYNaVfY6"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-semibold transition-all"
+                    >
+                      {t.cookies.openMaps}
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
 
