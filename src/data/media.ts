@@ -157,7 +157,7 @@ export const beforeAfterCases: BeforeAfterCase[] = [
       es: 'Implantología Megagen',
     },
     description: {
-      sq: 'Rikthim i plotë funksional dhe estetik i buzëqeshjes përmes implanteve Megagen të mbuluar me kurora zirkoni me transparencë të lartë.',
+      sq: 'Rikthim i plotë funksional dhe estetik i buzëqeshjes përmes implanteve Megagen të mbuluara me kurora zirkoni me transparencë të lartë.',
       en: 'Complete functional and aesthetic smile rehabilitation using Megagen implants topped with high-translucency zirconia crowns.',
       de: 'Vollständige Rehabilitation mit Megagen-Implantaten und hochtransluzenten Zirkonkronen für ein natürliches Lächeln.',
       it: 'Riabilitazione completa del sorriso con impianti Megagen e corone in zirconio ad alta traslucenza.',
@@ -292,7 +292,7 @@ export const videoReels: VideoReel[] = [
       es: 'Diagnóstico & Plan',
     },
     caption: {
-      sq: 'Çdo buzëqeshje fillon me dëgjim të vëmendshëm dhe një plan trajtimi transparent.',
+      sq: 'Çdo buzëqeshje fillon duke ju dëgjuar me vëmendje dhe me një plan trajtimi transparent.',
       en: 'Every confident smile starts with attentive listening and a transparent treatment plan.',
       de: 'Jedes Lächeln beginnt mit aufmerksamer Beratung und einem klaren Therapieplan.',
       it: 'Ogni sorriso inizia con un ascolto attento e un piano di trattamento trasparente.',
@@ -509,7 +509,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Aleksandra Thanasi',
     image: '/assets/images/team/aleksandra-thanasi.jpg',
     role: {
-      sq: 'Radiologe — Imazheritë Dentare',
+      sq: 'Radiologe — Imazheria Dentare',
       en: 'Radiologist — Dental Imaging',
       de: 'Radiologin — Dentale Bildgebung',
       it: 'Radiologa — Imaging Dentale',
@@ -546,7 +546,7 @@ export const reviewsData: ReviewItem[] = [
   {
     id: 'r4',
     stars: 5,
-    text: 'Djali im kishte frikë nga dentisti por Dr. Ana e bëri vizitën shumë të këndshme. Klinika është moderne dhe shumë e pastër.',
+    text: 'Djali im kishte frikë nga dentisti, por Dr. Ana e bëri vizitën shumë të këndshme. Klinika është moderne dhe shumë e pastër.',
     author: 'Elena K.',
     from: 'Tiranë',
     treatment: 'Pediatric Care',
