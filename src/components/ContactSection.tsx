@@ -188,7 +188,7 @@ export const ContactSection: React.FC = () => {
               </h4>
               <div className="flex justify-between gap-3 py-2.5 border-b border-white/10 text-sm">
                 <span className="text-[#99C2C0]">{t.contact.monFri}</span>
-                <span className="font-semibold text-white shrink-0">08:00 – 18:00</span>
+                <span className="font-semibold text-white shrink-0">09:00 – 18:00</span>
               </div>
               <div className="flex justify-between gap-3 py-2.5 border-b border-white/10 text-sm">
                 <span className="text-[#99C2C0]">{t.contact.sat}</span>

@@ -449,11 +449,11 @@ export const teamMembers: TeamMember[] = [
     name: 'Dr. Arsen Roshi',
     image: '/assets/images/team/dr-arsen-roshi.jpg',
     role: {
-      sq: 'Themelues & Drejtues Klinik — Kirurgji, Implantologji · 15+ Vite',
-      en: 'Founder & Lead Clinician — Surgery, Implantology · 15+ Years',
-      de: 'Gründer & Leitender Arzt — Chirurgie, Implantologie · 15+ Jahre',
-      it: 'Fondatore & Direttore Clinico — Chirurgia, Implantologia · 15+ Anni',
-      es: 'Fundador & Director Clínico — Cirugía, Implantología · 15+ Años',
+      sq: 'Themelues & Drejtues Klinik — Kirurg Maksilofacial, Implantologji · 15+ Vjet',
+      en: 'Founder & Lead Clinician — Maxillofacial Surgeon, Implantology · 15+ Years',
+      de: 'Gründer & Leitender Arzt — Mund-, Kiefer- & Gesichtschirurg, Implantologie · 15+ Jahre',
+      it: 'Fondatore & Direttore Clinico — Chirurgo Maxillo-Facciale, Implantologia · 15+ Anni',
+      es: 'Fundador & Director Clínico — Cirujano Maxilofacial, Implantología · 15+ Años',
     },
   },
   {
@@ -461,11 +461,11 @@ export const teamMembers: TeamMember[] = [
     name: 'Dr. Ana Andoni',
     image: '/assets/images/team/dr-ana-andoni.jpg',
     role: {
-      sq: 'Kirurgji Orale & Stomatologji e Përgjithshme',
-      en: 'Oral Surgery & General Dentistry',
-      de: 'Oralchirurgie & Allgemeine Zahnmedizin',
-      it: 'Chirurgia Orale & Odontoiatria Generale',
-      es: 'Cirugía Oral & Odontología General',
+      sq: 'Kirurge Maksilofaciale & Stomatologji e Përgjithshme',
+      en: 'Maxillofacial Surgeon & General Dentistry',
+      de: 'Mund-, Kiefer- & Gesichtschirurgin & Allgemeine Zahnmedizin',
+      it: 'Chirurgo Maxillo-Facciale & Odontoiatria Generale',
+      es: 'Cirujana Maxilofacial & Odontología General',
     },
   },
   {
