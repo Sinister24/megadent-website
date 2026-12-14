@@ -39,8 +39,9 @@ export const ContactSection: React.FC = () => {
     setStatus('sending');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/megadent1klinika@gmail.com', {
+      const requestPromise = fetch('https://formsubmit.co/ajax/megadent1klinika@gmail.com', {
         method: 'POST',
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -57,12 +58,22 @@ export const ContactSection: React.FC = () => {
           _captcha: 'false',
           _honey: honey,
         }),
+      }).then(async (response) => {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || (result && result.success === false)) {
+          throw new Error('Submission failed');
+        }
+        return 'ok' as const;
       });
 
-      const result = await response.json().catch(() => null);
-      if (!response.ok || (result && result.success === false)) {
-        throw new Error('Submission failed');
-      }
+      // Prevent unhandled rejection if background keepalive finishes after UI advances
+      requestPromise.catch(() => {});
+
+      // Cap UI wait at 500ms while keepalive finishes SMTP delivery in the background
+      await Promise.race([
+        requestPromise,
+        new Promise<'optimistic'>((resolve) => setTimeout(() => resolve('optimistic'), 500)),
+      ]);
 
       // Celebratory turquoise + gold confetti burst
       confetti({
