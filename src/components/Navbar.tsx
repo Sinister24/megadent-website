@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             : 'bg-[#041C1D]/80 border-white/12 shadow-[0_10px_35px_rgba(0,0,0,0.28)] py-3.5 sm:py-4 px-4 sm:px-6 xl:px-10'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3 xl:gap-5">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 xl:gap-5">
           {/* Logo Wordmark */}
           <a
             href="#"
@@ -81,18 +81,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <img
               src="/assets/images/logo-wordmark.png"
               alt="MEGADENT"
-              className="h-6 sm:h-8 xl:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-6 sm:h-7 xl:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>
 
           {/* Desktop Nav Links */}
-          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
+          <ul className="hidden lg:flex items-center gap-0 xl:gap-1.5">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={(e) => handleLink(e, item.href)}
-                  className="text-[0.82rem] xl:text-[0.95rem] font-semibold text-white/85 hover:text-white hover:bg-white/10 px-2.5 xl:px-3.5 py-2 xl:py-2.5 rounded-full whitespace-nowrap transition-all duration-200"
+                  className="text-[0.78rem] xl:text-[0.95rem] font-semibold text-white/85 hover:text-white hover:bg-white/10 px-2 xl:px-3.5 py-2 xl:py-2.5 rounded-full whitespace-nowrap transition-all duration-200"
                 >
                   {item.label}
                 </a>
@@ -101,13 +101,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           </ul>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
             {/* Language Switcher */}
             <div className="relative" ref={langRef}>
               <button
                 type="button"
                 onClick={() => setLangOpen((o) => !o)}
-                className="flex items-center gap-1.5 sm:gap-2 bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#14D8C4] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                className="flex items-center gap-1.5 xl:gap-2 bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#14D8C4] text-white px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-full text-xs xl:text-sm font-semibold transition-all cursor-pointer"
                 aria-label="Select language"
                 aria-expanded={langOpen}
               >
@@ -156,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <a
               href="#contact"
               onClick={(e) => handleLink(e, '#contact')}
-              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] font-bold px-5 py-2.5 rounded-full text-sm lg:text-[0.92rem] whitespace-nowrap shadow-[0_4px_18px_rgba(20,216,196,0.32)] hover:shadow-[0_6px_24px_rgba(20,216,196,0.48)] hover:-translate-y-0.5 transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 xl:gap-2 bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] font-bold px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-full text-xs xl:text-[0.92rem] whitespace-nowrap shadow-[0_4px_18px_rgba(20,216,196,0.32)] hover:shadow-[0_6px_24px_rgba(20,216,196,0.48)] hover:-translate-y-0.5 transition-all"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>{t.nav.book}</span>
