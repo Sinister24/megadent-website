@@ -42,7 +42,7 @@ export const MegagenSection: React.FC = () => {
               {t.megagen.desc}
             </p>
 
-            <div className="grid gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4">
               {features.map((f) => (
                 <motion.div
                   key={f.title}

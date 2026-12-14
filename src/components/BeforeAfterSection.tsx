@@ -164,7 +164,7 @@ export const BeforeAfterSection: React.FC = () => {
         </div>
 
         {/* Main Split Comparison Layout */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 sm:gap-10 items-center max-w-5xl mx-auto">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 sm:gap-8 xl:gap-10 items-center max-w-5xl mx-auto">
           {/* Interactive Drag Comparison Slider */}
           <div className="flex flex-col items-center">
             <AnimatePresence mode="wait">

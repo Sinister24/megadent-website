@@ -67,11 +67,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       <nav
         className={`w-full transition-all duration-300 backdrop-blur-xl border-b ${
           scrolled
-            ? 'bg-[#041C1D]/95 border-[#14D8C4]/25 shadow-[0_14px_45px_rgba(0,0,0,0.45)] py-3 sm:py-3.5 px-4 sm:px-6 lg:px-10'
-            : 'bg-[#041C1D]/80 border-white/12 shadow-[0_10px_35px_rgba(0,0,0,0.28)] py-3.5 sm:py-4 px-4 sm:px-6 lg:px-10'
+            ? 'bg-[#041C1D]/95 border-[#14D8C4]/25 shadow-[0_14px_45px_rgba(0,0,0,0.45)] py-3 sm:py-3.5 px-4 sm:px-6 xl:px-10'
+            : 'bg-[#041C1D]/80 border-white/12 shadow-[0_10px_35px_rgba(0,0,0,0.28)] py-3.5 sm:py-4 px-4 sm:px-6 xl:px-10'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3 sm:gap-5">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3 xl:gap-5">
           {/* Logo Wordmark */}
           <a
             href="#"
@@ -81,18 +81,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <img
               src="/assets/images/logo-wordmark.png"
               alt="MEGADENT"
-              className="h-6 sm:h-8 lg:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-6 sm:h-8 xl:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>
 
           {/* Desktop Nav Links */}
-          <ul className="hidden lg:flex items-center gap-1.5">
+          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={(e) => handleLink(e, item.href)}
-                  className="text-[0.95rem] font-semibold text-white/85 hover:text-white hover:bg-white/10 px-3.5 py-2.5 rounded-full whitespace-nowrap transition-all duration-200"
+                  className="text-[0.82rem] xl:text-[0.95rem] font-semibold text-white/85 hover:text-white hover:bg-white/10 px-2.5 xl:px-3.5 py-2 xl:py-2.5 rounded-full whitespace-nowrap transition-all duration-200"
                 >
                   {item.label}
                 </a>
@@ -189,7 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             data-lenis-prevent
             className="lg:hidden bg-[#041C1D]/98 backdrop-blur-xl border-b border-[#14D8C4]/25 shadow-[0_20px_50px_rgba(0,0,0,0.65)] overflow-y-auto max-h-[calc(100dvh-68px)] px-4 sm:px-6"
           >
-            <div className="py-3 pb-4 flex flex-col gap-1">
+            <div className="py-3 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {navItems.map((item) => (
                 <a
                   key={item.href}
@@ -203,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               <a
                 href="#contact"
                 onClick={(e) => handleLink(e, '#contact')}
-                className="mt-2 flex items-center justify-center gap-2 bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] font-bold px-5 py-3.5 rounded-xl text-base"
+                className="sm:col-span-2 mt-2 flex items-center justify-center gap-2 bg-gradient-to-r from-[#14D8C4] to-[#0D9488] text-[#041C1D] font-bold px-5 py-3.5 rounded-xl text-base"
               >
                 <CalendarCheck className="w-4 h-4" />
                 <span>{t.nav.book}</span>

@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   return (
     <section
       id="top"
-      className="relative lg:min-h-[100svh] flex items-center bg-gradient-to-b from-[#031E1F] via-[#063839] to-[#084443] lg:bg-[#031718] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-32 lg:pb-20 overflow-hidden"
+      className="relative lg:min-h-[100svh] flex items-center bg-gradient-to-b from-[#031E1F] via-[#063839] to-[#084443] lg:bg-[#031718] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-14 xl:pt-32 xl:pb-20 overflow-hidden"
     >
       {/* Desktop Full-Bleed Background Clinic Reception Image */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none">
@@ -44,12 +44,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       </div>
 
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Mobile Compact & Clearly Visible Clinic Reception Crop */}
+        {/* Mobile & Tablet Portrait Compact Clinic Reception Crop */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="lg:hidden relative mb-5 rounded-2xl overflow-hidden border border-[#14D8C4]/35 shadow-[0_16px_40px_rgba(0,0,0,0.4)] max-w-[520px] mx-auto aspect-[16/9]"
+          className="lg:hidden relative mb-5 md:mb-7 rounded-2xl overflow-hidden border border-[#14D8C4]/35 shadow-[0_16px_40px_rgba(0,0,0,0.4)] max-w-[520px] md:max-w-[640px] mx-auto aspect-[16/9]"
         >
           <img
             src="/assets/images/clinic/hero-reception-mobile.jpg"
@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#031718]/35 via-transparent to-transparent pointer-events-none" />
         </motion.div>
 
-        <div className="max-w-[600px] text-center lg:text-left mx-auto lg:mx-0">
+        <div className="max-w-[600px] lg:max-w-[500px] xl:max-w-[600px] text-center lg:text-left mx-auto lg:mx-0">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-[2rem] sm:text-5xl lg:text-[4.15rem] font-extrabold text-white tracking-tight leading-[1.08] mb-3.5 sm:mb-6"
+            className="font-display text-[2rem] sm:text-5xl lg:text-[3.1rem] xl:text-[4.15rem] font-extrabold text-white tracking-tight leading-[1.08] mb-3.5 sm:mb-5 xl:mb-6"
           >
             {t.hero.titleStart}
             <span className="bg-gradient-to-r from-white via-[#14D8C4] to-[#6EE7B7] bg-clip-text text-transparent">
@@ -127,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.42 }}
-            className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start sm:gap-10 mt-6 pt-5 sm:mt-12 sm:pt-8 border-t border-white/15"
+            className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start sm:gap-10 mt-6 pt-5 sm:mt-10 sm:pt-7 lg:mt-8 lg:pt-6 xl:mt-12 xl:pt-8 border-t border-white/15"
           >
             <div>
               <div className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-none">

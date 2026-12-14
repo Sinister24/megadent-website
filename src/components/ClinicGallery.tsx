@@ -34,8 +34,8 @@ export const ClinicGallery: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Editorial Gallery (Horizontal Snap Carousel on Mobile, Grid on Tablet/Desktop) */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 mt-10 sm:mt-14 slim-scroll">
+        {/* Editorial Gallery (Horizontal Snap Carousel on Mobile, 3-col Grid on Tablet/Desktop) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-5 lg:gap-6 mt-10 sm:mt-14 slim-scroll">
           {clinicPhotos.map((photo) => (
             <motion.button
               key={photo.id}

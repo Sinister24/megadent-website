@@ -146,7 +146,7 @@ export const ContactSection: React.FC = () => {
             viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.35 }}
           >
-            <div className="grid gap-3.5 sm:gap-4 mb-6 sm:mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
               {contactItems.map((item) => (
                 <a
                   key={item.title}

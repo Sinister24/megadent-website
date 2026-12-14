@@ -29,7 +29,7 @@ export const TeamSection: React.FC = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7 mt-10 sm:mt-14">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-7 mt-10 sm:mt-14">
           {teamMembers.map((member) => (
             <motion.div
               key={member.id}

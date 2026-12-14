@@ -12,7 +12,8 @@ export const ReviewsSection: React.FC = () => {
     const el = scrollRef.current;
     if (!el) return;
     const firstCard = el.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 340;
+    const gap = window.innerWidth >= 640 ? 24 : 16;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 340;
     el.scrollTo({ left: el.scrollLeft + dir * step, behavior: 'smooth' });
   };
 

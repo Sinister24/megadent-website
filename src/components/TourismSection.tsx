@@ -51,13 +51,13 @@ export const TourismSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.35 }}
-          className="mt-10 sm:mt-12 rounded-3xl overflow-hidden bg-gradient-to-r from-[#041C1D] via-[#073335] to-[#0C4D4F] border border-[#14D8C4]/25 shadow-xl grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-center"
+          className="mt-10 sm:mt-12 rounded-3xl overflow-hidden bg-gradient-to-r from-[#041C1D] via-[#073335] to-[#0C4D4F] border border-[#14D8C4]/25 shadow-xl grid grid-cols-1 md:grid-cols-[1.15fr_1fr] items-center"
         >
-          <div className="p-6 sm:p-10 lg:p-12 text-white">
+          <div className="p-6 sm:p-8 lg:p-12 text-white">
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#14D8C4]/15 border border-[#14D8C4]/35 text-[#14D8C4] text-xs font-bold uppercase tracking-widest mb-4">
               Tirana · Albania
             </span>
-            <h3 className="font-display text-xl sm:text-3xl font-extrabold mb-3">
+            <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-3">
               {t.tourism.bannerTitle}
             </h3>
             <p className="text-sm sm:text-base text-[#B6D8D6] leading-relaxed">
@@ -65,7 +65,7 @@ export const TourismSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 p-4 pt-0 sm:p-6 sm:pt-0 lg:p-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 p-4 pt-0 sm:p-6 sm:pt-0 md:pt-6">
             <div className="rounded-2xl overflow-hidden aspect-square border border-white/15 shadow-lg">
               <img
                 src="/assets/images/clinic/one-day-smile.jpg"
@@ -84,7 +84,7 @@ export const TourismSection: React.FC = () => {
         </motion.div>
 
         {/* 6 Tourism Benefit Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 mt-8 sm:mt-10">
           {t.tourism.cards.map((card, idx) => (
             <motion.div
               key={card.title}
